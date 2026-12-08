@@ -1,12 +1,6 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@import "tailwindcss";
 
 :root {
-  /* ### Neutral */
-
   --Neutral-900: hsl(243, 96%, 9%);
   --Neutral-800: hsl(243, 27%, 20%);
   --Neutral-700: hsl(243, 23%, 24%);
@@ -15,11 +9,7 @@
   --Neutral-200: hsl(250, 6%, 84%);
   --Neutral-0: hsl(0, 0%, 100%);
 
-  /* ### Orange */
-
   --Orange-500: hsl(28, 100%, 52%);
-
-  /* ### Blue */
 
   --Blue-500: hsl(233, 67%, 56%);
   --Blue-700: hsl(248, 70%, 36%);
@@ -27,10 +17,44 @@
 
 @font-face {
   font-family: "Bricolage";
-  src: url("assets/fonts/Bricolage_Grotesque/BricolageGrotesque-VariableFont_opsz\,wdth\,wght.ttf");
+  src: url("/assets/fonts/Bricolage_Grotesque/BricolageGrotesque-VariableFont_opsz\,wdth\,wght.ttf");
 }
 
 @font-face {
   font-family: "DM-sans";
-  src: url("assets/fonts/DM_Sans/DMSans-VariableFont_opsz\,wght.ttf");
+  src: url("/assets/fonts/DM_Sans/DMSans-VariableFont_opsz\,wght.ttf");
+}
+
+body {
+  background-color: var(--Neutral-900);
+  color: var(--Neutral-0);
+  font-family: "DM-sans", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Bricolage", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: 121.6rem;
+  margin-inline: auto;
+}
+
+.section-title {
+  font-family: "Bricolage", sans-serif;
+  font-size: 4.8rem;
+  font-weight: 700;
+  text-align: center;
 }
