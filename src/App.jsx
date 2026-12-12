@@ -113,7 +113,7 @@ function App() {
           <section className="mt-[4.8rem] grid grid-cols-1 items-start gap-[2.4rem] sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <div className="flex min-w-0 flex-col gap-[2.4rem]">
               <WeatherCard city={city} weather={weather} />
-              <WeatherDetails />
+              <WeatherDetails weather={weather} />
               <DailyForecast />
             </div>
 
