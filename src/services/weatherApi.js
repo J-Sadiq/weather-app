@@ -6,7 +6,6 @@ export async function searchCity(city) {
     `${GEO_URL}?name=${encodeURIComponent(city)}&count=1&language=en&format=json`,
   );
 
-  console.log(response);
   if (!response.ok) {
     throw new Error("Failed to search city");
   }
@@ -17,6 +16,7 @@ export async function searchCity(city) {
     throw new Error("City not found");
   }
 
+  console.log(data);
   return data.results[0];
 }
 
@@ -51,9 +51,29 @@ export async function getWeather(latitude, longitude) {
 
   const response = await fetch(`${BASE_URL}?${params}`);
 
+  console.log(response.json);
+
   if (!response.ok) {
     throw new Error("Failed to fetch weather");
   }
 
   return response.json();
+}
+
+export async function getCitySuggestions(city) {
+  if (!city.trim()) return [];
+
+  const response = await fetch(
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(
+      city,
+    )}&count=5&language=en&format=json`,
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to get city suggestions");
+  }
+
+  const data = await response.json();
+
+  return data.results || [];
 }

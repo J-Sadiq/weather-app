@@ -1,59 +1,83 @@
+import { useState, useEffect, useRef } from "react";
+
 import Navbar from "./components/Navbar";
-import SearchBar from "./components/SearchBar";
 import WeatherCard from "./components/WeatherCard";
 import WeatherDetails from "./components/WeatherDeatils";
 import DailyForecast from "./components/DailyForecast";
 import HourlyForecast from "./components/HourlyForecast";
-import { useState, useEffect } from "react";
+import SearchBar from "./components/SearchBar";
 
 import { searchCity, getWeather } from "./services/weatherApi";
 
 function App() {
-  const [cityName, setCityName] = useState("Berlin");
-  const [searchInput, setSearchInput] = useState("");
   const [city, setCity] = useState(null);
   const [weather, setWeather] = useState(null);
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  async function fetchWeather(city) {
+  const weatherRequestRef = useRef(0);
+
+  async function fetchWeather(cityName) {
+    const requestId = ++weatherRequestRef.current;
+
     try {
       setLoading(true);
       setError("");
 
-      const cityData = await searchCity(city);
-
-      console.log(cityData);
+      const cityData = await searchCity(cityName);
 
       const weatherData = await getWeather(
         cityData.latitude,
         cityData.longitude,
       );
 
+      if (requestId !== weatherRequestRef.current) return;
+
       setCity(cityData);
       setWeather(weatherData);
-      setCityName(cityData.name);
     } catch (err) {
+      if (requestId !== weatherRequestRef.current) return;
+
       setError(err.message || "Something went wrong.");
     } finally {
-      setLoading(false);
+      if (requestId === weatherRequestRef.current) {
+        setLoading(false);
+      }
     }
   }
 
   useEffect(() => {
-    fetchWeather("Berlin");
+    fetchWeather("Herat");
   }, []);
 
-  function handleSearch(event) {
-    event.preventDefault();
+  // Handle city search from SearchBar
+  async function handleCitySearch(cityName, selectedCity = null) {
+    const requestId = ++weatherRequestRef.current;
 
-    const value = searchInput.trim();
+    try {
+      setLoading(true);
+      setError("");
 
-    if (!value) return;
+      const cityData = selectedCity || (await searchCity(cityName));
 
-    fetchWeather(value);
-    setSearchInput("");
+      const weatherData = await getWeather(
+        cityData.latitude,
+        cityData.longitude,
+      );
+
+      if (requestId !== weatherRequestRef.current) return;
+
+      setCity(cityData);
+      setWeather(weatherData);
+    } catch (err) {
+      if (requestId !== weatherRequestRef.current) return;
+
+      setError(err.message || "Something went wrong.");
+    } finally {
+      if (requestId === weatherRequestRef.current) {
+        setLoading(false);
+      }
+    }
   }
 
   return (
@@ -64,18 +88,8 @@ function App() {
         <section className="mt-[7.2rem]">
           <h1 className="section-title">How’s the sky looking today?</h1>
 
-          <form className="search-box" onSubmit={handleSearch}>
-            <input
-              type="text"
-              placeholder="Search for a city..."
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-            />
+          <SearchBar onSearch={handleCitySearch} loading={loading} />
 
-            <button type="submit" disabled={loading}>
-              {loading ? "Searching..." : "Search"}
-            </button>
-          </form>
           {loading && (
             <p className="mt-[2rem] ml-[1rem] text-[1.6rem]">
               Loading weather data...
@@ -94,10 +108,11 @@ function App() {
             </p>
           )}
         </section>
+
         {weather && (
           <section className="mt-[4.8rem] grid grid-cols-1 items-start gap-[2.4rem] sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <div className="flex min-w-0 flex-col gap-[2.4rem]">
-              <WeatherCard />
+              <WeatherCard city={city} weather={weather} />
               <WeatherDetails />
               <DailyForecast />
             </div>
