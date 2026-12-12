@@ -92,6 +92,24 @@ button {
   }
 }
 
+@media (max-width: 800px) {
+  html {
+    font-size: 50%;
+  }
+  .w-\[16rem\] {
+    width: 12rem;
+  }
+  .text-\[7\.2rem\] {
+    font-size: 6rem;
+  }
+  .text-\[2\.4rem\] {
+    font-size: 2.6rem;
+  }
+  .text-\[1\.6rem\] {
+    font-size: 1.8rem;
+  }
+}
+
 @media (max-width: 480px) {
   html {
     font-size: 50%;
