@@ -6,35 +6,35 @@ import {
 import { useState } from "react";
 
 const getWeatherIcon = (code) => {
-  if (code === 0) return "/images/icon-sunny.webp";
+  if (code === 0) return "images/icon-sunny.webp";
 
   if (code === 1 || code === 2) {
-    return "/images/icon-partly-cloudy.webp";
+    return "images/icon-partly-cloudy.webp";
   }
 
-  if (code === 3) return "/images/icon-overcast.webp";
+  if (code === 3) return "images/icon-overcast.webp";
 
   if ([45, 48].includes(code)) {
-    return "/images/icon-overcast.webp";
+    return "images/icon-overcast.webp";
   }
 
   if ([51, 53, 55, 56, 57].includes(code)) {
-    return "/images/icon-rain.webp";
+    return "images/icon-rain.webp";
   }
 
   if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
-    return "/images/icon-rain.webp";
+    return "images/icon-rain.webp";
   }
 
   if ([71, 73, 75, 77, 85, 86].includes(code)) {
-    return "/images/icon-snow.webp";
+    return "images/icon-snow.webp";
   }
 
   if ([95, 96, 99].includes(code)) {
-    return "/images/icon-storm.webp";
+    return "images/icon-storm.webp";
   }
 
-  return "/images/icon-overcast.webp";
+  return "images/icon-overcast.webp";
 };
 
 function HourlyForecast({ weather, units }) {
@@ -99,7 +99,7 @@ function HourlyForecast({ weather, units }) {
           </select>
 
           <img
-            src="/images/icon-dropdown.svg"
+            src="images/icon-dropdown.svg"
             alt=""
             className="pointer-events-none absolute right-[0.3rem] top-1/2 h-[1.2rem] w-[1.2rem] -translate-y-1/2"
           />

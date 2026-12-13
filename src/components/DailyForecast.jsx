@@ -4,35 +4,35 @@ import {
 } from "../utils/unitConversions";
 
 const getWeatherIcon = (code) => {
-  if (code === 0) return "/images/icon-sunny.webp";
+  if (code === 0) return "images/icon-sunny.webp";
 
   if (code === 1 || code === 2) {
-    return "/images/icon-partly-cloudy.webp";
+    return "images/icon-partly-cloudy.webp";
   }
 
-  if (code === 3) return "/images/icon-overcast.webp";
+  if (code === 3) return "images/icon-overcast.webp";
 
   if (code === 45 || code === 48) {
-    return "/images/icon-fog.webp";
+    return "images/icon-fog.webp";
   }
 
   if ([51, 53, 55, 56, 57].includes(code)) {
-    return "/images/icon-drizzle.webp";
+    return "images/icon-drizzle.webp";
   }
 
   if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
-    return "/images/icon-rain.webp";
+    return "images/icon-rain.webp";
   }
 
   if ([71, 73, 75, 77, 85, 86].includes(code)) {
-    return "/images/icon-snow.webp";
+    return "images/icon-snow.webp";
   }
 
   if ([95, 96, 99].includes(code)) {
-    return "/images/icon-storm.webp";
+    return "images/icon-storm.webp";
   }
 
-  return "/images/icon-overcast.webp";
+  return "images/icon-overcast.webp";
 };
 
 function DailyForecast({ weather, units }) {

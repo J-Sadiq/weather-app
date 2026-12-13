@@ -22,17 +22,17 @@ function WeatherCard({ city, weather, units }) {
   }
 
   function getWeatherIcon(code) {
-    if (code === 0) return "/images/icon-sunny.webp";
-    if ([1, 2].includes(code)) return "/images/icon-partly-cloudy.webp";
-    if (code === 3) return "/images/icon-overcast.webp";
-    if ([45, 48].includes(code)) return "/images/icon-fog.webp";
+    if (code === 0) return "images/icon-sunny.webp";
+    if ([1, 2].includes(code)) return "images/icon-partly-cloudy.webp";
+    if (code === 3) return "images/icon-overcast.webp";
+    if ([45, 48].includes(code)) return "images/icon-fog.webp";
     if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) {
       return "/images/icon-rain.webp";
     }
-    if ([71, 73, 75].includes(code)) return "/images/icon-snow.webp";
-    if ([95, 96, 99].includes(code)) return "/images/icon-storm.webp";
+    if ([71, 73, 75].includes(code)) return "images/icon-snow.webp";
+    if ([95, 96, 99].includes(code)) return "images/icon-storm.webp";
 
-    return "/images/icon-sunny.webp";
+    return "images/icon-sunny.webp";
   }
 
   const temperature = convertTemperature(
@@ -51,7 +51,7 @@ function WeatherCard({ city, weather, units }) {
   });
 
   return (
-    <section className="flex items-center justify-between rounded-[2rem] bg-[var(--Blue-500)] p-[3.2rem]">
+    <section className="weather-card flex items-center justify-between rounded-[2rem] bg-[var(--Blue-500)] p-[3.2rem]">
       <div>
         <h2 className="text-[2.4rem] font-bold">
           {city.name}, {city.country}

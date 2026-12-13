@@ -153,7 +153,7 @@ function SearchBar({ onSearch, loading }) {
       <div className="relative w-full" ref={searchBoxRef}>
         <div className="flex  items-center gap-[1.2rem] rounded-[1.2rem] border border-[var(--Neutral-600)] bg-[var(--Neutral-800)] px-[1.8rem] transition-colors focus-within:border-[var(--Neutral-300)]">
           <img
-            src="/images/icon-search.svg"
+            src="images/icon-search.svg"
             alt=""
             className="w-[2rem] opacity-70 cursor-pointer"
             onClick={() => handleSearch()}
@@ -197,7 +197,7 @@ function SearchBar({ onSearch, loading }) {
 
                   <span>
                     <img
-                      src="/images/icon-dropdown.svg"
+                      src="images/icon-dropdown.svg"
                       alt=""
                       className="item-icon"
                     />
