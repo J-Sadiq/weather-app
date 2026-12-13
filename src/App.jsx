@@ -8,6 +8,7 @@ import HourlyForecast from "./components/HourlyForecast";
 import SearchBar from "./components/SearchBar";
 
 import { searchCity, getWeather } from "./services/weatherApi";
+import WeatherSkeleton from "./components/WeatherSkelton";
 
 function App() {
   const [city, setCity] = useState(null);
@@ -99,13 +100,6 @@ function App() {
           </h1>
 
           <SearchBar onSearch={handleCitySearch} loading={loading} />
-
-          {loading && (
-            <p className="mt-[2rem] ml-[1rem] text-[1.6rem]">
-              Loading weather data...
-            </p>
-          )}
-
           {error && (
             <p className="error-message mt-[2rem] ml-[1rem] text-[1.6rem]">
               {error}
@@ -113,18 +107,22 @@ function App() {
           )}
         </section>
 
-        {weather && (
-          <section className="mt-[4.8rem] grid grid-cols-1 items-start gap-[2.4rem] sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <div className="flex min-w-0 flex-col gap-[2.4rem]">
-              <WeatherCard city={city} weather={weather} units={units} />
-              <WeatherDetails weather={weather} units={units} />
-              <DailyForecast weather={weather} units={units} />
-            </div>
+        {loading ? (
+          <WeatherSkeleton />
+        ) : (
+          weather && (
+            <section className="mt-[4.8rem] grid grid-cols-1 items-start gap-[2.4rem] sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+              <div className="flex min-w-0 flex-col gap-[2.4rem]">
+                <WeatherCard city={city} weather={weather} units={units} />
+                <WeatherDetails weather={weather} units={units} />
+                <DailyForecast weather={weather} units={units} />
+              </div>
 
-            <div className="min-w-0">
-              <HourlyForecast weather={weather} units={units} />
-            </div>
-          </section>
+              <div className="min-w-0">
+                <HourlyForecast weather={weather} units={units} />
+              </div>
+            </section>
+          )
         )}
       </div>
     </main>
