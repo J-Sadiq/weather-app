@@ -17,6 +17,12 @@ function App() {
 
   const weatherRequestRef = useRef(0);
 
+  const [units, setUnits] = useState({
+    temperature: "celsius",
+    wind: "kmh",
+    precipitation: "mm",
+  });
+
   async function fetchWeather(cityName) {
     const requestId = ++weatherRequestRef.current;
 
@@ -83,7 +89,7 @@ function App() {
   return (
     <main className="min-h-screen px-[2.4rem] py-[3.2rem]">
       <div className="container">
-        <Navbar />
+        <Navbar units={units} onChange={setUnits} />
 
         <section className="mt-[7.2rem]">
           <h1 className="section-title">
@@ -110,13 +116,13 @@ function App() {
         {weather && (
           <section className="mt-[4.8rem] grid grid-cols-1 items-start gap-[2.4rem] sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <div className="flex min-w-0 flex-col gap-[2.4rem]">
-              <WeatherCard city={city} weather={weather} />
-              <WeatherDetails weather={weather} />
-              <DailyForecast weather={weather} />
+              <WeatherCard city={city} weather={weather} units={units} />
+              <WeatherDetails weather={weather} units={units} />
+              <DailyForecast weather={weather} units={units} />
             </div>
 
             <div className="min-w-0">
-              <HourlyForecast weather={weather} />
+              <HourlyForecast weather={weather} units={units} />
             </div>
           </section>
         )}

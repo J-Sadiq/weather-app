@@ -1,3 +1,8 @@
+import {
+  convertTemperature,
+  getTemperatureSymbol,
+} from "../utils/unitConversions";
+
 import { useState } from "react";
 
 const getWeatherIcon = (code) => {
@@ -32,7 +37,7 @@ const getWeatherIcon = (code) => {
   return "/images/icon-overcast.webp";
 };
 
-function HourlyForecast({ weather }) {
+function HourlyForecast({ weather, units }) {
   const [selectedDay, setSelectedDay] = useState("");
 
   if (!weather?.hourly || !weather?.daily) return null;
@@ -45,7 +50,10 @@ function HourlyForecast({ weather }) {
     .map((time, index) => ({
       time,
       icon: getWeatherIcon(weather.hourly.weather_code[index]),
-      temp: `${Math.round(weather.hourly.temperature_2m[index])}°`,
+      temp: convertTemperature(
+        weather.hourly.temperature_2m[index],
+        units.temperature,
+      ),
     }))
     .filter((item) => item.time.startsWith(activeDay));
 
@@ -111,7 +119,12 @@ function HourlyForecast({ weather }) {
             <div className="flex items-center gap-[1.2rem]">
               <img src={item.icon} alt="" className="h-[3.2rem] w-[3.2rem]" />
 
-              <span className="text-[1.8rem] font-semibold">{item.temp}</span>
+              <span className="flex items-start text-[1.8rem] font-semibold">
+                {item.temp}
+                <sup className="text-[1rem] mt-[1.2rem]">
+                  {getTemperatureSymbol(units.temperature)}
+                </sup>
+              </span>
             </div>
           </article>
         ))}

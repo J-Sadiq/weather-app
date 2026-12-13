@@ -1,24 +1,42 @@
-const weatherDetails = [
-  {
-    title: "Feels Like",
-    getValue: (current) => `${Math.round(current.apparent_temperature)}°`,
-  },
-  {
-    title: "Humidity",
-    getValue: (current) => `${current.relative_humidity_2m}%`,
-  },
-  {
-    title: "Wind",
-    getValue: (current) => `${Math.round(current.wind_speed_10m)} km/h`,
-  },
-  {
-    title: "Precipitation",
-    getValue: (current) => `${current.precipitation} mm`,
-  },
-];
+import {
+  convertTemperature,
+  convertWind,
+  convertPrecipitation,
+  getTemperatureSymbol,
+  getWindSymbol,
+  getPrecipitationSymbol,
+} from "../utils/unitConversions";
 
-function WeatherDetails({ weather }) {
+function WeatherDetails({ weather, units }) {
   const current = weather.current;
+
+  const weatherDetails = [
+    {
+      title: "Feels Like",
+      value: `${convertTemperature(
+        current.apparent_temperature,
+        units.temperature,
+      )}${getTemperatureSymbol(units.temperature)}`,
+    },
+    {
+      title: "Humidity",
+      value: `${current.relative_humidity_2m}%`,
+    },
+    {
+      title: "Wind",
+      value: `${convertWind(
+        current.wind_speed_10m,
+        units.wind,
+      )} ${getWindSymbol(units.wind)}`,
+    },
+    {
+      title: "Precipitation",
+      value: `${convertPrecipitation(
+        current.precipitation,
+        units.precipitation,
+      )} ${getPrecipitationSymbol(units.precipitation)}`,
+    },
+  ];
 
   return (
     <section className="grid grid-cols-2 sm:grid-cols-4 gap-[1.6rem]">
@@ -31,9 +49,7 @@ function WeatherDetails({ weather }) {
             {item.title}
           </h3>
 
-          <p className="text-[2rem] sm:text-[2.2rem]">
-            {item.getValue(current)}
-          </p>
+          <p className="text-[2rem] sm:text-[2.2rem]">{item.value}</p>
         </article>
       ))}
     </section>

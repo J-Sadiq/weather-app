@@ -1,3 +1,8 @@
+import {
+  convertTemperature,
+  getTemperatureSymbol,
+} from "../utils/unitConversions";
+
 const getWeatherIcon = (code) => {
   if (code === 0) return "/images/icon-sunny.webp";
 
@@ -30,7 +35,7 @@ const getWeatherIcon = (code) => {
   return "/images/icon-overcast.webp";
 };
 
-function DailyForecast({ weather }) {
+function DailyForecast({ weather, units }) {
   if (!weather?.daily) return null;
 
   const forecast = weather.daily.time.map((date, index) => ({
@@ -38,8 +43,14 @@ function DailyForecast({ weather }) {
       weekday: "short",
     }),
     icon: getWeatherIcon(weather.daily.weather_code[index]),
-    max: `${Math.round(weather.daily.temperature_2m_max[index])}°`,
-    min: `${Math.round(weather.daily.temperature_2m_min[index])}°`,
+    max: convertTemperature(
+      weather.daily.temperature_2m_max[index],
+      units.temperature,
+    ),
+    min: convertTemperature(
+      weather.daily.temperature_2m_min[index],
+      units.temperature,
+    ),
   }));
 
   return (
@@ -57,8 +68,19 @@ function DailyForecast({ weather }) {
             <img src={item.icon} alt="" className="h-[4.8rem] w-[4.8rem]" />
 
             <div className="flex w-full justify-between text-[1.4rem]">
-              <span>{item.max}</span>
-              <span className="text-[var(--Neutral-300)]">{item.min}</span>
+              <span className="flex items-start">
+                {item.max}
+                <sup className="text-[0.8rem] mt-[1rem]">
+                  {getTemperatureSymbol(units.temperature)}
+                </sup>
+              </span>
+
+              <span className="flex items-start text-[var(--Neutral-300)]">
+                {item.min}
+                <sup className=" text-[0.8rem] mt-[1rem]">
+                  {getTemperatureSymbol(units.temperature)}
+                </sup>
+              </span>
             </div>
           </article>
         ))}

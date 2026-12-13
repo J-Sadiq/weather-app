@@ -1,4 +1,9 @@
-function WeatherCard({ city, weather }) {
+import {
+  convertTemperature,
+  getTemperatureSymbol,
+} from "../utils/unitConversions";
+
+function WeatherCard({ city, weather, units }) {
   const current = weather.current;
 
   function getWeatherInfo(code) {
@@ -30,7 +35,12 @@ function WeatherCard({ city, weather }) {
     return "/images/icon-sunny.webp";
   }
 
-  const temperature = Math.round(current.temperature_2m);
+  const temperature = convertTemperature(
+    weather.current.temperature_2m,
+    units.temperature,
+  );
+
+  const temperatureSymbol = getTemperatureSymbol(units.temperature);
   const weatherCode = current.weather_code;
 
   const today = new Date().toLocaleDateString("en-US", {
@@ -57,7 +67,12 @@ function WeatherCard({ city, weather }) {
           className="w-[16rem]"
         />
 
-        <p className="mt-[2.4rem] text-[7.2rem] font-bold">{temperature}°</p>
+        <p className="mt-[2.4rem] text-[7.2rem] font-bold">
+          <span className="flex items-start">
+            {temperature}
+            <sup className="mt-[3.5rem] text-[2rem]">{temperatureSymbol}</sup>
+          </span>
+        </p>
       </div>
     </section>
   );
