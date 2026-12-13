@@ -70,7 +70,6 @@ button {
 }
 
 .search-box input {
-  height: 5.6rem;
   width: 100%;
   padding: 1.6rem 2rem;
   border-radius: 1.2rem;
@@ -80,16 +79,16 @@ button {
   border: none;
 }
 
-/* .search-box button {
+.btn-submit {
   padding: 1.6rem 2.4rem;
+  width: 25%;
   border-radius: 1.2rem;
   background-color: var(--Blue-500);
   color: var(--Neutral-0);
   font-weight: 700;
-} */
+}
 
 .search-item {
-  background-color: white;
   padding: 1rem 2rem;
 }
 
@@ -143,6 +142,10 @@ button {
 
   .search-box {
     flex-direction: column;
+  }
+
+  .btn-submit {
+    width: 100%;
   }
 
   .weather-layout {

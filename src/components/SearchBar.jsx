@@ -128,30 +128,30 @@ function SearchBar({ onSearch, loading }) {
   }
 
   // Close suggestions when clicking outside the search bar
-  useEffect(() => {
-    function handleOutsideClick(event) {
-      if (
-        searchBoxRef.current &&
-        !searchBoxRef.current.contains(event.target)
-      ) {
-        closeSuggestions();
-      }
-    }
+  // useEffect(() => {
+  //   function handleOutsideClick(event) {
+  //     if (
+  //       searchBoxRef.current &&
+  //       !searchBoxRef.current.contains(event.target)
+  //     ) {
+  //       closeSuggestions();
+  //     }
+  //   }
 
-    document.addEventListener("mousedown", handleOutsideClick);
+  //   document.addEventListener("mousedown", handleOutsideClick);
 
-    return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
-    };
-  }, []);
+  //   return () => {
+  //     document.removeEventListener("mousedown", handleOutsideClick);
+  //   };
+  // }, []);
 
   return (
     <form
-      className="search-box relative sm:flex flex-col items-start gap-[1.6rem]"
+      className="search-box relative flex items-start gap-[1.6rem]"
       onSubmit={handleSearch}
     >
       <div className="relative w-full" ref={searchBoxRef}>
-        <div className="flex items-center gap-[1.2rem] rounded-[1.2rem] border border-[var(--Neutral-600)] bg-[var(--Neutral-800)] px-[1.8rem] transition-colors focus-within:border-[var(--Neutral-300)]">
+        <div className="flex  items-center gap-[1.2rem] rounded-[1.2rem] border border-[var(--Neutral-600)] bg-[var(--Neutral-800)] px-[1.8rem] transition-colors focus-within:border-[var(--Neutral-300)]">
           <img
             src="/images/icon-search.svg"
             alt=""
@@ -174,28 +174,26 @@ function SearchBar({ onSearch, loading }) {
         </div>
 
         {showSuggestions && suggestions.length > 0 && (
-          <ul className="absolute flex flex-col gap-[2rem] left-0 top-full z-50 mt-[0.8rem] max-h-[20rem] w-full rounded-[1.2rem] p-[0.6rem]">
+          <ul className="absolute flex flex-col bg-[var(--Neutral-800)] gap-[1rem] left-0 top-full z-50 mt-[0.8rem]  w-full rounded-[1.2rem] p-[0.6rem]">
             {suggestions.map((suggestion, index) => (
               <li key={suggestion.id}>
                 <button
                   type="button"
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => handleSelectCity(suggestion)}
-                  className={`search-item bg-red flex w-full items-center justify-between rounded-[0.8rem] text-left transition-all ${
+                  className={`search-item flex w-full items-center justify-between rounded-[0.8rem] text-left transition-all ${
                     activeSuggestion === index ? "active" : ""
                   }`}
                 >
-                  <div>
-                    <p className="text-[1.4rem] font-semibold text-[var(--Neutral-700)]">
-                      {suggestion.name}
-                    </p>
+                  <p className="text-[1.4rem] font-semibold text-[var(--Neutral-300)]">
+                    {suggestion.name}
+                  </p>
 
-                    <p className="mt-[0.3rem] text-[1.3rem] text-[var(--Neutral-300)]">
-                      {suggestion.admin1
-                        ? `${suggestion.admin1}, ${suggestion.country}`
-                        : suggestion.country}
-                    </p>
-                  </div>
+                  <p className="mt-[0.3rem] text-[1.2rem] text-[var(--Neutral-300)]">
+                    {suggestion.admin1
+                      ? `${suggestion.admin1}, ${suggestion.country}`
+                      : suggestion.country}
+                  </p>
 
                   <span>
                     <img
@@ -225,6 +223,9 @@ function SearchBar({ onSearch, loading }) {
             </div>
           )}
       </div>
+      <button type="submit" className="btn-submit">
+        Search
+      </button>
     </form>
   );
 }

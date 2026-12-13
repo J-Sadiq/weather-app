@@ -116,7 +116,7 @@ function App() {
             </div>
 
             <div className="min-w-0">
-              <HourlyForecast />
+              <HourlyForecast weather={weather} />
             </div>
           </section>
         )}
