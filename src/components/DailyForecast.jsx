@@ -1,24 +1,47 @@
-const forecast = [
-  { day: "Tue", icon: "/images/icon-sunny.webp", max: "25°", min: "18°" },
-  {
-    day: "Wed",
-    icon: "/images/icon-partly-cloudy.webp",
-    max: "24°",
-    min: "17°",
-  },
-  { day: "Thu", icon: "/images/icon-overcast.webp", max: "21°", min: "15°" },
-  { day: "Fri", icon: "/images/icon-rain.webp", max: "19°", min: "13°" },
-  { day: "Sat", icon: "/images/icon-rain.webp", max: "18°", min: "12°" },
-  {
-    day: "Sun",
-    icon: "/images/icon-partly-cloudy.webp",
-    max: "22°",
-    min: "14°",
-  },
-  { day: "Mon", icon: "/images/icon-sunny.webp", max: "26°", min: "19°" },
-];
+const getWeatherIcon = (code) => {
+  if (code === 0) return "/images/icon-sunny.webp";
 
-function DailyForecast() {
+  if (code === 1 || code === 2) {
+    return "/images/icon-partly-cloudy.webp";
+  }
+
+  if (code === 3) return "/images/icon-overcast.webp";
+
+  if (code === 45 || code === 48) {
+    return "/images/icon-fog.webp";
+  }
+
+  if ([51, 53, 55, 56, 57].includes(code)) {
+    return "/images/icon-drizzle.webp";
+  }
+
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
+    return "/images/icon-rain.webp";
+  }
+
+  if ([71, 73, 75, 77, 85, 86].includes(code)) {
+    return "/images/icon-snow.webp";
+  }
+
+  if ([95, 96, 99].includes(code)) {
+    return "/images/icon-storm.webp";
+  }
+
+  return "/images/icon-overcast.webp";
+};
+
+function DailyForecast({ weather }) {
+  if (!weather?.daily) return null;
+
+  const forecast = weather.daily.time.map((date, index) => ({
+    day: new Date(`${date}T12:00:00`).toLocaleDateString("en-US", {
+      weekday: "short",
+    }),
+    icon: getWeatherIcon(weather.daily.weather_code[index]),
+    max: `${Math.round(weather.daily.temperature_2m_max[index])}°`,
+    min: `${Math.round(weather.daily.temperature_2m_min[index])}°`,
+  }));
+
   return (
     <section>
       <h2 className="mb-[2rem] text-[2.4rem] font-bold">7-Day Forecast</h2>

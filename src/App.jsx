@@ -86,7 +86,11 @@ function App() {
         <Navbar />
 
         <section className="mt-[7.2rem]">
-          <h1 className="section-title">How’s the sky looking today?</h1>
+          <h1 className="section-title">
+            {city && !loading && !error
+              ? "Weather for " + city.name + ", " + city.country
+              : "How’s the sky looking today?"}
+          </h1>
 
           <SearchBar onSearch={handleCitySearch} loading={loading} />
 
@@ -101,12 +105,6 @@ function App() {
               {error}
             </p>
           )}
-
-          {city && !loading && !error && (
-            <p className="mt-[2rem] ml-[1rem] text-[1.6rem]">
-              Weather for {city.name}, {city.country}
-            </p>
-          )}
         </section>
 
         {weather && (
@@ -114,7 +112,7 @@ function App() {
             <div className="flex min-w-0 flex-col gap-[2.4rem]">
               <WeatherCard city={city} weather={weather} />
               <WeatherDetails weather={weather} />
-              <DailyForecast />
+              <DailyForecast weather={weather} />
             </div>
 
             <div className="min-w-0">
