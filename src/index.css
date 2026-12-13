@@ -106,9 +106,18 @@ button {
   background-color: var(--Neutral-900);
 }
 
+@media (max-width: 1420px) {
+  .daily-forecast {
+    font-size: 1rem;
+  }
+}
+
 @media (max-width: 1280px) {
   html {
     font-size: 56.25%;
+  }
+  .daily-forecast {
+    font-size: 2rem;
   }
 }
 

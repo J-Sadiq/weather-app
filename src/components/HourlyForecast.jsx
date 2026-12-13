@@ -112,20 +112,19 @@ function HourlyForecast({ weather, units }) {
             key={item.time}
             className="flex items-center justify-between rounded-[1.2rem] border border-[var(--Neutral-600)] px-[1.6rem] py-[1.2rem]"
           >
-            <span className="text-[1.6rem] text-[var(--Neutral-200)]">
-              {formatHour(item.time)}
-            </span>
-
-            <div className="flex items-center gap-[1.2rem]">
+            <div className="flex items-center gap-[1rem]">
               <img src={item.icon} alt="" className="h-[3.2rem] w-[3.2rem]" />
-
-              <span className="flex items-start text-[1.8rem] font-semibold">
-                {item.temp}
-                <sup className="text-[1rem] mt-[1.2rem]">
-                  {getTemperatureSymbol(units.temperature)}
-                </sup>
+              <span className="text-[1.6rem] text-[var(--Neutral-200)]">
+                {formatHour(item.time)}
               </span>
             </div>
+
+            <span className="flex items-start text-[1.8rem] font-semibold">
+              {item.temp}
+              <sup className="text-[1rem] mt-[1.2rem]">
+                {getTemperatureSymbol(units.temperature)}
+              </sup>
+            </span>
           </article>
         ))}
 

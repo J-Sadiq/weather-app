@@ -65,9 +65,9 @@ function DailyForecast({ weather, units }) {
           >
             <p className="text-[1.6rem] font-medium">{item.day}</p>
 
-            <img src={item.icon} alt="" className="h-[4.8rem] w-[4.8rem]" />
+            <img src={item.icon} alt="" className="h-[4.8rem] w-[5.8rem]" />
 
-            <div className="flex w-full justify-between text-[1.4rem]">
+            <div className="daily-forecast flex w-full justify-between text-[1.4rem]">
               <span className="flex items-start">
                 {item.max}
                 <sup className="text-[0.8rem] mt-[1rem]">
